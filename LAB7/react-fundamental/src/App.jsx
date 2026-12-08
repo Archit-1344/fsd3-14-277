@@ -1,3 +1,4 @@
+/*
 // components - any js function returns html directly
 // component can be called as html tag
 // this tag must be closed
@@ -5,7 +6,6 @@
 
 //function must return single element
 
-{/*
 function Hello(args){
   return (
     // <> </> : React fragments can be used to group multiple elements
@@ -22,7 +22,6 @@ function Hello(args){
 export default function App()  {
 
   const books = [
-    
     {
       "name": "To Kill a Mockingbird",
       "author": "Harper Lee",
@@ -97,31 +96,66 @@ export default function App()  {
 
 
   return (
-  <div>
-    <h1>Hello React</h1>
-    
-    <Hello name = "Let us C" price = "355" author = "Yashavant Kanetkar"/>
-    
-    <Hello />
-    <Hello name = "Let us C++" price = "455" author = "Yashavant Kanetkar"/>
- 
-    <Hello/>
-    <Hello {...books[0]}/>
-    {
-      books.map((item) => <Hello{...item}/>)
-    }
-  </div>)
+    <div>
+      <h1>Hello React</h1>
+
+      <Hello name="Let us C" price="355" author="Yashavant Kanetkar"/>
+
+      <Hello />
+      <Hello name="Let us C++" price="455" author="Yashavant Kanetkar"/>
+
+      <Hello/>
+      <Hello {...books[0]}/>
+      {
+        books.map((item, index) => <Hello key={index} {...item}/>)
+      }
+    </div>
+  )
 }
-*/}
+*/
 
 
 import BookList from "./components/BookList";
+import { useState } from "react";
+import MyButton from "./components/MyButton";
+import StateTest from "./components/StateTest";
 
 export default function App() {
-    return (
-        <>
-            <h1>Hello React</h1>
-            <BookList />
-        </>
-    );
+
+  //let counter = 1;
+  //function handleClick (){
+  //  counter++;
+  //  console.log('Counter:', counter);
+
+  const [counter, setCounter] = useState(1);
+
+  //function handleClick() {
+  //  setCounter(counter + 1);
+  //  console.log('Counter:', counter);
+  //}
+
+  return (
+    <>
+      <h1>Hello React</h1>
+
+      {/* <BookList /> */}
+
+      <h2>Counter: {counter}</h2>
+
+      <button onClick={() => setCounter(counter + 1)}>
+        Click Me
+      </button>
+
+      <MyButton />
+      <MyButton />
+      <MyButton />
+      <MyButton />
+
+      <button onClick={() => setCounter(counter - 1)}>
+        Decrease
+      </button>
+
+      <StateTest />
+    </>
+  );
 }
