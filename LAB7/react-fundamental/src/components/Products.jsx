@@ -1,20 +1,25 @@
-import {useState, useEffect} from "react";
-
+import { useEffect, useState } from "react";
 
 const Products = () => {
-    const [products, setProducts] = useState([]);
-    const loadProducts = async() => {
-        try{
-            const res = await fetch('https://dummyjson.com/products');
-            const data = await res.json();
-            setProducts(data);
-        } catch (error) {
-            console.log('Error:', error);
-        }
-    };
-    useEffect(() => {
+  const [products, setProducts] = useState([]);
+  const loadProducts = async () => {
+    try {
+      const res = await fetch("https://dummyjson.com/products");
+      const data = await res.json();
+      setProducts(data);
+      console.log(data);
+    } catch (error) {
+      console.log("Error:", error);
+    }
+  };
+  useEffect(() => {
+    loadProducts();
+  }, []);
 
-    }, []);
-    return <div>Products</div>;
+  return (
+    <>
+      <h1>Total {products.total} Products found </h1>
+    </>
+  );
 };
 export default Products;

@@ -119,6 +119,7 @@ import BookList from "./components/BookList";
 import { useState } from "react";
 import MyButton from "./components/MyButton";
 import StateTest from "./components/StateTest";
+import Products from "./components/Products";
 
 export default function App() {
 
@@ -154,6 +155,8 @@ export default function App() {
       <button onClick={() => setCounter(counter - 1)}>
         Decrease
       </button>
+
+      <Products />
 
       <StateTest />
     </>
