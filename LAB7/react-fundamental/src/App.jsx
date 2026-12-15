@@ -120,6 +120,7 @@ import { useState } from "react";
 import MyButton from "./components/MyButton";
 import StateTest from "./components/StateTest";
 import Products from "./components/Products";
+import Products19 from "./components/Products19";
 
 export default function App() {
 
@@ -157,7 +158,14 @@ export default function App() {
       </button>
 
       <Products />
-
+      <Products19 />
+      <Products19 />
+      <Products19 />
+      <Products19 />
+      <Products19 />
+      <Products19 />
+      <Products19 />
+      <Products19 />
       <StateTest />
     </>
   );
